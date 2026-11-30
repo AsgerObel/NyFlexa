@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLEXA – Koncepttest</title>
+
+  <!-- Google Fonts – Lato -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f8f5ef;
+      --text: #2a2723;
+      --muted: #6f6a63;
+      --accent: #4b000f;
+      --border: #e7e1d8;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Lato", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .page {
+      width: min(900px, 92%);
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+
+    .logo {
+      width: 140px;
+      display: block;
+      margin-bottom: 48px;
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .image-wrap {
+      width: 100%;
+      max-width: 760px;
+      background: var(--white);
+      border: 1px solid var(--border);
+    }
+
+    .image-wrap img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    h1 {
+      margin-top: 32px;
+      font-size: clamp(26px, 4vw, 42px);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .cta {
+      margin-top: 28px;
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      padding: 16px 32px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .cta:hover {
+      opacity: 0.85;
+    }
+
+    .cta:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 5px;
+    }
+
+    .cta:disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    .note {
+      margin-top: 16px;
+      max-width: 420px;
+      font-style: italic;
+      font-size: 11px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .thank-you {
+      margin-top: 18px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding-top: 20px;
+      }
+
+      .logo {
+        width: 120px;
+        margin-bottom: 32px;
+      }
+
+      h1 {
+        margin-top: 24px;
+      }
+
+      .cta {
+        width: 100%;
+        max-width: 320px;
+      }
+    }
+  </style>
+
+  <!-- GoatCounter tracking -->
+  <!-- Erstat DIT-NAVN med dit GoatCounter-navn -->
+  <script
+    data-goatcounter="https://DIT-NAVN.goatcounter.com/count"
+    async
+    src="https://gc.zgo.at/count.js">
+  </script>
+</head>
+
+<body>
+
+  <main class="page">
+
+    <img
+      src="images/logo.png"
+      alt="FLEXA logo"
+      class="logo"
+    />
+
+    <section class="content">
+
+      <div class="image-wrap">
+        <img
+          src="images/seng.jpg"
+          alt="FLEXA børneseng"
+        />
+      </div>
+
+      <h1>En seng, der vokser med dit barn</h1>
+
+      <button id="interestButton" class="cta" type="button">
+        Jeg er interesseret
+      </button>
+
+      <p class="note">
+        Du tilmelder dig ikke noget nyhedsbrev eller andet.
+        Dit klik bruges udelukkende til en intern undersøgelse
+        i forbindelse med et studieprojekt.
+      </p>
+
+      <p id="thankYou" class="thank-you" role="status" hidden>
+        Tak for din interesse og din hjælp til vores undersøgelse.
+      </p>
+
+    </section>
+
+  </main>
+
+  <script>
+    const button = document.getElementById("interestButton");
+    const thankYou = document.getElementById("thankYou");
+
+    button.addEventListener("click", () => {
+
+      if (button.disabled) return;
+
+      if (typeof window.goatcounter?.count === "function") {
+        window.goatcounter.count({
+          path: "interest-click",
+          title: "Interesseret klik",
+          event: true
+        });
+      } else {
+        console.warn("Tracking er ikke tilgængelig.");
+      }
+
+      button.textContent = "Tak for din interesse";
+      button.disabled = true;
+      thankYou.hidden = false;
+
+    });
+  </script>
+
+</body>
+</html>
