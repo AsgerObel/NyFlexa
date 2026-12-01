@@ -108,18 +108,21 @@
 
 
     /* ========================================
-       HÅNDSKREVET OVERSKRIFT
+       OVERSKRIFTER
     ======================================== */
 
     .heading {
       width: 100%;
     }
 
+
+    /* BØRNESENG */
+
     .handwritten {
-      margin: 0 0 10px;
+      margin: 0 0 24px;
 
       font-family: "Caveat", cursive;
-      font-size: clamp(36px, 4vw, 58px);
+      font-size: clamp(48px, 5vw, 72px);
       font-weight: 500;
       line-height: 1.1;
 
@@ -127,9 +130,7 @@
     }
 
 
-    /* ========================================
-       PRIMÆR OVERSKRIFT
-    ======================================== */
+    /* ÉN SENG. FLERE MULIGHEDER. */
 
     h1 {
       margin: 0;
@@ -168,14 +169,14 @@
       justify-content: center;
       align-items: center;
 
-      padding-top: 40px;
+      padding-top: 48px;
     }
 
     .cycle {
       display: block;
 
-      width: 90%;
-      max-width: 500px;
+      width: 100%;
+      max-width: 620px;
       height: auto;
 
       object-fit: contain;
@@ -289,10 +290,10 @@
       justify-content: center;
 
       width: 100%;
-      max-width: 380px;
-      min-height: 70px;
+      max-width: 310px;
+      min-height: 56px;
 
-      padding: 18px 32px;
+      padding: 14px 28px;
 
       background-color: var(--button);
       color: var(--poster);
@@ -301,7 +302,7 @@
       border-radius: 999px;
 
       font-family: "Lato", Arial, sans-serif;
-      font-size: 24px;
+      font-size: 20px;
       font-weight: 900;
 
       cursor: pointer;
@@ -373,41 +374,56 @@
         align-items: center;
 
         padding-top: clamp(12px, 2.5vh, 26px);
-        padding-bottom: clamp(20px, 4vh, 44px);
+        padding-bottom: 24px;
 
-        row-gap: clamp(8px, 1.5vh, 18px);
+        row-gap: 8px;
       }
+
+
+      /* BØRNESENG */
 
       .handwritten {
-        margin-bottom: 5px;
-        font-size: clamp(30px, 5.2vh, 55px);
+        font-size: clamp(44px, 7.5vh, 72px);
+        margin-bottom: 20px;
       }
+
+
+      /* PRIMÆR OVERSKRIFT */
 
       h1 {
         font-size: clamp(28px, 4.8vh, 48px);
       }
 
+
+      /* INTRO */
+
       .intro {
         margin: 0;
-
         font-size: clamp(14px, 2.1vh, 19px);
       }
+
+
+      /* SENGEILLUSTRATION */
 
       .cycle-wrap {
         height: 100%;
         min-height: 0;
 
-        padding-top: clamp(12px, 3vh, 38px);
+        padding-top: 28px;
       }
 
       .cycle {
-        width: auto;
-        max-width: 90%;
+        width: 100%;
+        max-width: 620px;
+
         height: 100%;
         min-height: 0;
 
         object-fit: contain;
       }
+
+
+      /* IKONER */
 
       .benefits {
         margin-top: clamp(12px, 2.5vh, 30px);
@@ -425,16 +441,20 @@
         font-size: clamp(13px, 2vh, 18px);
       }
 
+
+      /* KNAP */
+
       .action {
-        margin-top: clamp(24px, 5vh, 60px);
+        margin-top: clamp(24px, 4vh, 40px);
       }
 
       .cta {
-        min-height: clamp(54px, 8vh, 76px);
+        max-width: 310px;
+        min-height: 54px;
 
-        padding: 14px 28px;
+        padding: 12px 28px;
 
-        font-size: clamp(19px, 3vh, 24px);
+        font-size: 20px;
       }
 
     }
@@ -451,7 +471,8 @@
       }
 
       .handwritten {
-        font-size: 46px;
+        font-size: 58px;
+        margin-bottom: 24px;
       }
 
       .icon-frame {
@@ -475,16 +496,25 @@
         background-size: 500px auto;
       }
 
+
+      /* POSTER */
+
       .poster {
         width: 94%;
 
         padding: 24px 18px 36px;
       }
 
+
+      /* BØRNESENG */
+
       .handwritten {
-        font-size: 42px;
-        margin-bottom: 8px;
+        font-size: clamp(44px, 13vw, 58px);
+        margin-bottom: 24px;
       }
+
+
+      /* PRIMÆR OVERSKRIFT */
 
       h1 {
         font-size: clamp(27px, 7vw, 36px);
@@ -493,6 +523,9 @@
         line-height: 1.25;
       }
 
+
+      /* INTRO */
+
       .intro {
         margin-top: 20px;
 
@@ -500,13 +533,21 @@
         line-height: 1.5;
       }
 
+
+      /* SENGEILLUSTRATION */
+
       .cycle-wrap {
-        padding-top: 40px;
+        padding-top: 48px;
       }
 
       .cycle {
         width: 100%;
+        max-width: 100%;
+        height: auto;
       }
+
+
+      /* IKONER */
 
       .benefits {
         gap: 10px;
@@ -527,19 +568,22 @@
         line-height: 1.4;
       }
 
+
+      /* KNAP */
+
       .action {
-        margin-top: 50px;
+        margin-top: 46px;
       }
 
       .cta {
         width: 100%;
-        max-width: 340px;
+        max-width: 280px;
 
-        min-height: 66px;
+        min-height: 54px;
 
-        padding: 16px 18px;
+        padding: 14px 20px;
 
-        font-size: 22px;
+        font-size: 19px;
       }
 
     }
@@ -556,7 +600,7 @@
       }
 
       .handwritten {
-        font-size: 36px;
+        font-size: 44px;
       }
 
       .icon-frame {
@@ -568,7 +612,7 @@
       }
 
       .cta {
-        font-size: 20px;
+        font-size: 18px;
       }
 
     }
@@ -741,7 +785,9 @@
   </main>
 
 
-  <!-- JAVASCRIPT -->
+  <!-- ========================================
+       JAVASCRIPT OG GOATCOUNTER
+  ======================================== -->
 
   <script>
 
