@@ -9,12 +9,14 @@
 
   <title>FLEXA – Én seng. Flere muligheder.</title>
 
+
   <!-- GOOGLE FONTS -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+
 
   <style>
 
@@ -73,6 +75,7 @@
 
     .page {
       width: 100%;
+
       min-height: 100vh;
       min-height: 100svh;
 
@@ -150,7 +153,7 @@
 
 
     /* ========================================
-       STØRRE SENGEILLUSTRATION
+       SENGEILLUSTRATION
     ======================================== */
 
     .cycle-wrap {
@@ -161,7 +164,7 @@
       justify-content: center;
       align-items: center;
 
-      padding-top: 50px;
+      padding-top: 40px;
     }
 
     .cycle {
@@ -277,6 +280,27 @@
 
       margin-top: 46px;
     }
+
+
+    /* INFORMATION OM NYHEDSBREV */
+
+    .newsletter-note {
+      margin: 0 0 10px;
+      max-width: 420px;
+
+      font-family: "Lato", Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.5;
+
+      color: rgba(75, 0, 15, 0.55);
+
+      text-align: center;
+    }
+
+
+    /* KNAPPEN */
 
     .cta {
       display: inline-flex;
@@ -397,7 +421,7 @@
       }
 
 
-      /* STØRRE SENGEILLUSTRATION */
+      /* SENGEILLUSTRATION */
 
       .cycle-wrap {
         width: 100%;
@@ -418,7 +442,7 @@
       }
 
 
-      /* MINDRE IKONER */
+      /* IKONER */
 
       .benefits {
         margin-top: clamp(6px, 1.5vh, 16px);
@@ -529,7 +553,7 @@
       }
 
 
-      /* STØRRE SENGEILLUSTRATION */
+      /* SENGEILLUSTRATION */
 
       .cycle-wrap {
         width: calc(100% + 20px);
@@ -543,7 +567,7 @@
       }
 
 
-      /* MINDRE IKONER */
+      /* IKONER */
 
       .benefits {
         gap: 10px;
@@ -562,6 +586,16 @@
         font-size: 13px;
         letter-spacing: 0.015em;
         line-height: 1.4;
+      }
+
+
+      /* INFORMATION OM NYHEDSBREV */
+
+      .newsletter-note {
+        max-width: 280px;
+        font-size: 11px;
+        margin-bottom: 10px;
+        line-height: 1.5;
       }
 
 
@@ -759,13 +793,27 @@
 
       <div class="action">
 
+
+        <!-- INFORMATION OVER KNAPPEN -->
+
+        <p class="newsletter-note" id="newsletterNote">
+          Du tilmelder dig ikke et nyhedsbrev ved at trykke på knappen.
+        </p>
+
+
+        <!-- KNAPPEN -->
+
         <button
           class="cta"
           id="interestButton"
           type="button"
+          aria-describedby="newsletterNote"
         >
           Jeg er interesseret
         </button>
+
+
+        <!-- TAKKEBESKED -->
 
         <p
           class="status"
@@ -826,7 +874,7 @@
       // VIS TAKKEBESKED
 
       thankYou.textContent =
-        "Tak for din interesse. Du er ikke blevet tilmeldt noget.";
+        "Tak for din hjælp til vores studieprojekt. Du er ikke blevet tilmeldt noget.";
 
     });
 
