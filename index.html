@@ -2,218 +2,506 @@
 <!DOCTYPE html>
 <html lang="da">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FLEXA – Koncepttest</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f5ef">
 
-  <!-- Google Fonts – Lato -->
+  <title>FLEXA – Én seng. Flere muligheder.</title>
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
   <style>
+
+    /* FARVEPALETTE */
+
     :root {
-      --bg: #f8f5ef;
-      --text: #2a2723;
-      --muted: #6f6a63;
+      --background: #f8f5ef;
       --accent: #4b000f;
-      --border: #e7e1d8;
-      --white: #ffffff;
+      --button: #aa3437;
+      --muted: #6f6a63;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
 
     body {
-      font-family: "Lato", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
+      margin: 0;
+      color: var(--accent);
+      background: var(--background) url('images/papir.jpg') repeat center top / 1080px 350px;
+      font-family: 'Lato', Arial, sans-serif;
     }
+
+
+    /* OVERORDNET LAYOUT */
 
     .page {
-      width: min(900px, 92%);
-      margin: 0 auto;
-      padding: 28px 0 56px;
-    }
-
-    .logo {
-      width: 140px;
-      display: block;
-      margin-bottom: 48px;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
     }
 
     .content {
+      width: min(100%, 880px);
+      margin-inline: auto;
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
+      padding: 38px 22px 24px;
+      gap: 24px;
     }
 
-    .image-wrap {
-      width: 100%;
-      max-width: 760px;
-      background: var(--white);
-      border: 1px solid var(--border);
-    }
 
-    .image-wrap img {
-      width: 100%;
-      display: block;
-      object-fit: cover;
-    }
+    /* OVERSKRIFT OG INTRO */
 
     h1 {
-      margin-top: 32px;
-      font-size: clamp(26px, 4vw, 42px);
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
+      margin: 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 400;
+      font-size: clamp(29px, 5vw, 48px);
+      letter-spacing: .075em;
+      line-height: 1.18;
+    }
+
+    .intro {
+      margin: 0;
+      max-width: 700px;
+      font-size: clamp(16px, 2.2vw, 20px);
+      line-height: 1.45;
+    }
+
+
+    /* SENGEILLUSTRATION */
+
+    .cycle {
+      display: block;
+      width: min(100%, 480px);
+      height: auto;
+    }
+
+
+    /* DE TRE IKONER */
+
+    .benefits {
+      width: 100%;
+      max-width: 660px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+
+    .benefit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .benefit svg {
+      width: clamp(40px, 9vw, 62px);
+      height: auto;
+      color: #24211f;
+      flex-shrink: 0;
+    }
+
+    .benefit p {
+      margin: 0;
+      font: 400 clamp(13px, 2.7vw, 18px)/1.35 Georgia, serif;
+      letter-spacing: .035em;
+      overflow-wrap: anywhere;
+    }
+
+
+    /* INTERESSEKNAP */
+
+    .action {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
     }
 
     .cta {
-      margin-top: 28px;
-      background: var(--accent);
-      color: var(--white);
-      border: none;
-      padding: 16px 32px;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
+      background: var(--button);
+      color: #fffaf3;
+      border: 0;
       border-radius: 999px;
+      font: 700 17px/1.25 'Lato', Arial, sans-serif;
+      padding: 13px 30px;
+      min-height: 48px;
       cursor: pointer;
-      transition: opacity 0.2s ease;
+      transition: background .2s ease;
     }
 
     .cta:hover {
-      opacity: 0.85;
+      background: var(--accent);
     }
 
     .cta:focus-visible {
       outline: 2px solid var(--accent);
-      outline-offset: 5px;
+      outline-offset: 4px;
     }
 
     .cta:disabled {
-      opacity: 0.65;
       cursor: default;
+      opacity: .8;
+    }
+
+
+    /* INFORMATION UNDER KNAPPEN */
+
+    .note,
+    .status {
+      margin: 0;
+      max-width: 520px;
+      font-size: 11px;
+      line-height: 1.5;
     }
 
     .note {
-      margin-top: 16px;
-      max-width: 420px;
       font-style: italic;
-      font-size: 11px;
-      line-height: 1.6;
       color: var(--muted);
     }
 
-    .thank-you {
-      margin-top: 18px;
-      font-size: 14px;
-      color: var(--text);
+    .status {
+      color: var(--accent);
     }
 
-    [hidden] {
-      display: none !important;
+    .status:empty {
+      display: none;
     }
 
-    @media (max-width: 640px) {
+
+    /* BILLEDE NEDERST */
+
+    .photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      flex-shrink: 0;
+    }
+
+
+    /* DESKTOP – TILPASNING TIL SKÆRMHØJDEN */
+
+    @media (min-width: 760px) and (min-height: 560px) {
+
       .page {
-        padding-top: 20px;
+        height: 100vh;
+        height: 100svh;
+        min-height: 0;
       }
 
-      .logo {
-        width: 120px;
-        margin-bottom: 32px;
+      .content {
+        flex: 1 1 0;
+        min-height: 0;
+        display: grid;
+        grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+        justify-items: center;
+        align-items: center;
+        align-content: stretch;
+        padding: clamp(12px, 3vh, 30px) 28px clamp(10px, 2vh, 20px);
+        gap: clamp(7px, 1.55vh, 18px);
       }
 
       h1 {
-        margin-top: 24px;
+        font-size: clamp(26px, 5.2vh, 50px);
+      }
+
+      .intro {
+        font-size: clamp(14px, 2.25vh, 21px);
+      }
+
+      .cycle {
+        width: 100%;
+        max-width: 490px;
+        height: 100%;
+        min-height: 0;
+        object-fit: contain;
+      }
+
+      .benefit {
+        gap: clamp(5px, 1vh, 11px);
+      }
+
+      .benefit svg {
+        width: clamp(30px, 6.7vh, 64px);
+      }
+
+      .benefit p {
+        font-size: clamp(13px, 2.1vh, 19px);
+      }
+
+      .photo {
+        height: clamp(65px, 16vh, 175px);
+        object-fit: cover;
+        object-position: center 52%;
       }
 
       .cta {
-        width: 100%;
-        max-width: 320px;
+        padding: 11px 28px;
+        min-height: 44px;
+      }
+
+    }
+
+
+    /* MINDRE MOBILSKÆRME */
+
+    @media (max-width: 380px) {
+
+      .content {
+        padding-inline: 16px;
+        gap: 20px;
+      }
+
+      .benefits {
+        gap: 7px;
+      }
+
+      .benefit p {
+        letter-spacing: 0;
+        font-size: 12px;
+      }
+
+      .cta {
+        max-width: 100%;
+      }
+
+    }
+
+
+    /* TILGÆNGELIGHED */
+
+    @media (prefers-reduced-motion: reduce) {
+      .cta {
+        transition: none;
       }
     }
+
   </style>
 
-  <!-- GoatCounter tracking -->
-  <!-- Erstat DIT-NAVN med dit GoatCounter-navn -->
+
+  <!-- GOATCOUNTER TRACKING -->
+
   <script
-  data-goatcounter="https://asgerobel.goatcounter.com/count"
-  async
-  src="https://gc.zgo.at/count.js">
-</script>
+    data-goatcounter="https://asgerobel.goatcounter.com/count"
+    defer
+    src="https://gc.zgo.at/count.js">
+  </script>
+
 </head>
 
 <body>
 
   <main class="page">
 
-    <img
-      src="images/logo.png"
-      alt="FLEXA logo"
-      class="logo"
-    />
+    <section class="content" aria-labelledby="headline">
 
-    <section class="content">
 
-      <div class="image-wrap">
-        <img
-          src="images/seng.jpg"
-          alt="FLEXA børneseng"
-        />
+      <!-- OVERSKRIFT -->
+
+      <h1 id="headline">
+        Én seng.<br>
+        Flere muligheder.
+      </h1>
+
+
+      <!-- INTRODUKTION -->
+
+      <p class="intro">
+        Hvad nu, hvis dit barns seng kunne vokse med barnet?<br>
+        Børn udvikler sig, og deres behov ændrer sig.
+        Derfor behøver sengen ikke nødvendigvis skiftes ud.
+      </p>
+
+
+      <!-- SENGEILLUSTRATION -->
+
+      <img
+        class="cycle"
+        src="images/seng-cirkel.png"
+        width="633"
+        height="448"
+        alt="Illustration af en seng, der kan bygges om til køjeseng, højseng og juniorseng."
+      >
+
+
+      <!-- DE TRE IKONER -->
+
+      <div class="benefits">
+
+
+        <!-- RECYCLING -->
+
+        <div class="benefit">
+
+          <svg
+            viewBox="0 0 64 64"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 26A27 27 0 0 1 51 13l7-5-3 15-15-5 5-3A18 18 0 0 0 14 29Z"/>
+            <path d="M59 38A27 27 0 0 1 13 51l-7 5 3-15 15 5-5 3a18 18 0 0 0 31-14Z"/>
+          </svg>
+
+          <p>
+            Udvikles med<br>
+            barnet
+          </p>
+
+        </div>
+
+
+        <!-- BLAD -->
+
+        <div class="benefit">
+
+          <svg
+            viewBox="0 0 64 64"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 43C6 15 29 5 58 10 40 14 49 48 19 48M5 57C12 39 22 31 36 24"/>
+          </svg>
+
+          <p>
+            Et køb – du udvikler<br>
+            for livet
+          </p>
+
+        </div>
+
+
+        <!-- HJERTE -->
+
+        <div class="benefit">
+
+          <svg
+            viewBox="0 0 64 64"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M32 57 8 33C-8 15 15-3 32 17 49-3 72 15 56 33Z"/>
+          </svg>
+
+          <p>
+            Færre køb –<br>
+            mere værdi
+          </p>
+
+        </div>
+
       </div>
 
-      <h1>En seng, der vokser med dit barn</h1>
 
-      <button id="interestButton" class="cta" type="button">
-        Jeg er interesseret
-      </button>
+      <!-- CTA OG INFORMATION -->
 
-      <p class="note">
-        Du tilmelder dig ikke noget nyhedsbrev eller andet.
-        Dit klik bruges udelukkende til en intern undersøgelse
-        i forbindelse med et studieprojekt.
-      </p>
+      <div class="action">
 
-      <p id="thankYou" class="thank-you" role="status" hidden>
-        Tak for din interesse og din hjælp til vores undersøgelse.
-      </p>
+        <button
+          id="interestButton"
+          class="cta"
+          type="button"
+          aria-describedby="studyNote"
+        >
+          Jeg er interesseret
+        </button>
+
+        <p id="studyNote" class="note">
+          Du tilmelder dig ikke noget nyhedsbrev eller andet.
+          Dit klik bruges udelukkende til en intern undersøgelse
+          i forbindelse med et studieprojekt.
+          Uofficielt studieprojekt – ikke en kommerciel løsning fra FLEXA.
+        </p>
+
+        <p
+          id="thankYou"
+          class="status"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+      </div>
 
     </section>
 
+
+    <!-- BILLEDE NEDERST -->
+
+    <img
+      class="photo"
+      src="images/bundbillede.jpg"
+      width="1080"
+      height="332"
+      alt="Børneværelse med en seng i naturtræ."
+    >
+
   </main>
 
+
+  <!-- JAVASCRIPT OG TRACKING AF KNAP -->
+
   <script>
-    const button = document.getElementById("interestButton");
-    const thankYou = document.getElementById("thankYou");
 
-    button.addEventListener("click", () => {
+    const button = document.getElementById('interestButton');
+    const thankYou = document.getElementById('thankYou');
 
+    button.addEventListener('click', () => {
+
+      // Forhindrer gentagne klik på samme side
       if (button.disabled) return;
 
-      if (typeof window.goatcounter?.count === "function") {
+
+      // Registrerer interesseklik i GoatCounter
+      if (typeof window.goatcounter?.count === 'function') {
+
         window.goatcounter.count({
-          path: "interest-click",
-          title: "Interesseret klik",
+          path: 'interest-click',
+          title: 'Jeg er interesseret',
           event: true
         });
+
       } else {
-        console.warn("Tracking er ikke tilgængelig.");
+
+        console.warn(
+          'GoatCounter er ikke tilgængelig. Interesseklikket er ikke sendt.'
+        );
+
       }
 
-      button.textContent = "Tak for din interesse";
+
+      // Opdaterer knappen
       button.disabled = true;
-      thankYou.hidden = false;
+      button.textContent = 'Tak for din interesse';
+
+
+      // Viser takkebesked
+      thankYou.textContent = 'Tak for din hjælp til vores undersøgelse.';
 
     });
+
   </script>
 
 </body>
