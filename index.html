@@ -9,14 +9,12 @@
 
   <title>FLEXA – Én seng. Flere muligheder.</title>
 
-
   <!-- GOOGLE FONTS -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
-
 
   <style>
 
@@ -75,7 +73,6 @@
 
     .page {
       width: 100%;
-
       min-height: 100vh;
       min-height: 100svh;
 
@@ -115,9 +112,6 @@
       width: 100%;
     }
 
-
-    /* BØRNESENG */
-
     .handwritten {
       margin: 0 0 24px;
 
@@ -128,9 +122,6 @@
 
       color: var(--accent);
     }
-
-
-    /* ÉN SENG. FLERE MULIGHEDER. */
 
     h1 {
       margin: 0;
@@ -159,24 +150,25 @@
 
 
     /* ========================================
-       SENGEILLUSTRATION
+       STØRRE SENGEILLUSTRATION
     ======================================== */
 
     .cycle-wrap {
       width: 100%;
+      min-width: 0;
 
       display: flex;
       justify-content: center;
       align-items: center;
 
-      padding-top: 48px;
+      padding-top: 40px;
     }
 
     .cycle {
       display: block;
 
       width: 100%;
-      max-width: 620px;
+      max-width: 750px;
       height: auto;
 
       object-fit: contain;
@@ -189,13 +181,13 @@
 
     .benefits {
       width: 100%;
-      max-width: 660px;
+      max-width: 620px;
 
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
 
       gap: 20px;
-      margin-top: 40px;
+      margin-top: 28px;
     }
 
     .benefit {
@@ -205,17 +197,18 @@
       flex-direction: column;
       align-items: center;
 
-      gap: 16px;
+      gap: 10px;
     }
 
 
-    /* IKONERNES STØRRELSE */
+    /* SAMME VISUELLE IKONSTØRRELSE */
 
     .icon-frame {
       position: relative;
 
-      width: clamp(65px, 7vw, 105px);
+      width: clamp(48px, 5vw, 72px);
       max-width: 100%;
+
       aspect-ratio: 1 / 1;
 
       overflow: hidden;
@@ -228,29 +221,30 @@
       top: 50%;
       left: 50%;
 
+      display: block;
+
       max-width: none;
       height: auto;
-
-      display: block;
 
       transform: translate(-50%, -50%);
     }
 
 
-    /* KOMPENSERER FOR GENNEMSIGTIGE MARGENER */
+    /* INDIVIDUEL SKALERING AF PNG-FILER */
 
     .icon-development img {
-      width: 178%;
-      transform: translate(-50%, -48.4%);
+      width: 171.3%;
+      transform: translate(-50.03%, -48.41%);
     }
 
     .icon-blocks img {
-      width: 200%;
-      transform: translate(-52.2%, -50%);
+      width: 193.8%;
+      transform: translate(-52.21%, -50%);
     }
 
     .icon-hands img {
-      width: 185%;
+      width: 179%;
+      transform: translate(-50.03%, -50%);
     }
 
 
@@ -281,7 +275,7 @@
       flex-direction: column;
       align-items: center;
 
-      margin-top: 60px;
+      margin-top: 46px;
     }
 
     .cta {
@@ -376,7 +370,7 @@
         padding-top: clamp(12px, 2.5vh, 26px);
         padding-bottom: 24px;
 
-        row-gap: 8px;
+        row-gap: 6px;
       }
 
 
@@ -403,18 +397,19 @@
       }
 
 
-      /* SENGEILLUSTRATION */
+      /* STØRRE SENGEILLUSTRATION */
 
       .cycle-wrap {
+        width: 100%;
         height: 100%;
         min-height: 0;
 
-        padding-top: 28px;
+        padding-top: 22px;
       }
 
       .cycle {
         width: 100%;
-        max-width: 620px;
+        max-width: 750px;
 
         height: 100%;
         min-height: 0;
@@ -423,18 +418,18 @@
       }
 
 
-      /* IKONER */
+      /* MINDRE IKONER */
 
       .benefits {
-        margin-top: clamp(12px, 2.5vh, 30px);
+        margin-top: clamp(6px, 1.5vh, 16px);
       }
 
       .benefit {
-        gap: clamp(8px, 1.5vh, 16px);
+        gap: 7px;
       }
 
       .icon-frame {
-        width: clamp(45px, 10vh, 95px);
+        width: clamp(38px, 7vh, 68px);
       }
 
       .benefit p {
@@ -445,7 +440,7 @@
       /* KNAP */
 
       .action {
-        margin-top: clamp(24px, 4vh, 40px);
+        margin-top: clamp(20px, 3.5vh, 36px);
       }
 
       .cta {
@@ -476,7 +471,7 @@
       }
 
       .icon-frame {
-        width: 90px;
+        width: 65px;
       }
 
     }
@@ -534,9 +529,10 @@
       }
 
 
-      /* SENGEILLUSTRATION */
+      /* STØRRE SENGEILLUSTRATION */
 
       .cycle-wrap {
+        width: calc(100% + 20px);
         padding-top: 48px;
       }
 
@@ -547,19 +543,19 @@
       }
 
 
-      /* IKONER */
+      /* MINDRE IKONER */
 
       .benefits {
         gap: 10px;
-        margin-top: 40px;
+        margin-top: 30px;
       }
 
       .benefit {
-        gap: 14px;
+        gap: 10px;
       }
 
       .icon-frame {
-        width: 74px;
+        width: 54px;
       }
 
       .benefit p {
@@ -604,7 +600,7 @@
       }
 
       .icon-frame {
-        width: 60px;
+        width: 48px;
       }
 
       .benefit p {
